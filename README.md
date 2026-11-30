@@ -1,6 +1,6 @@
 # flisk.sh
 
-Short install URL and JSON schema host for [Flisk CLI](https://github.com/flisk-sh/flisk).
+Short install URL and JSON schema host for [Flisk CLI](https://github.com/flisk-sh/flisk-cli).
 
 ## Install
 
@@ -33,7 +33,7 @@ flisk runtime --check-assets
 flisk doctor
 ```
 
-Native Windows supports CLI inspection only. `flisk doctor` explains that running a landscape requires Ubuntu in WSL2; use the [WSL2 setup guide](https://github.com/flisk-sh/flisk/blob/main/docs/wsl2.md) for `flisk project` and `flisk up`. Windows ARM64 is not supported.
+Native Windows supports CLI inspection only. `flisk doctor` explains that running a landscape requires Ubuntu in WSL2; use the [WSL2 setup guide](https://github.com/flisk-sh/flisk-cli/blob/main/docs/wsl2.md) for `flisk project` and `flisk up`. Windows ARM64 is not supported.
 
 ## JSON Schema
 
@@ -41,7 +41,7 @@ Resource config schema, referenced from every `service.json` via `$schema`:
 
 - https://flisk.sh/schema.service.json
 
-Source of truth is [`runtime/engine/schemas/service-schema.json`](https://github.com/flisk-sh/flisk/blob/main/runtime/engine/schemas/service-schema.json) in flisk; copy changes here to republish.
+Source of truth is [`runtime/engine/schemas/service-schema.json`](https://github.com/flisk-sh/flisk-cli/blob/main/runtime/engine/schemas/service-schema.json) in flisk; copy changes here to republish.
 
 ### VS Code: validation and autocomplete for `service.json`
 
@@ -73,7 +73,7 @@ Reopen (or just click into) a `service.json` file and VS Code will underline inv
 
 ---
 
-⭐ **Using Flisk?** [Star flisk](https://github.com/flisk-sh/flisk) so other developers can find it.
+⭐ **Using Flisk?** [Star flisk](https://github.com/flisk-sh/flisk-cli) so other developers can find it.
 
 ## Cilytics
 
