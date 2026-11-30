@@ -2,10 +2,10 @@ import { readFileSync } from 'node:fs';
 
 const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
 const links = [
-  ...new Set(readme.match(/https:\/\/github\.com\/flisk-sh\/flisk\/blob\/[^\s)]+/g) ?? []),
+  ...new Set(readme.match(/https:\/\/github\.com\/flisk-sh\/flisk-cli\/blob\/[^\s)]+/g) ?? []),
 ];
 if (!links.length) {
-  console.error('no flisk source links found in README.md');
+  console.error('no flisk-cli source links found in README.md');
   process.exitCode = 1;
 } else {
   const broken = [];
@@ -21,6 +21,6 @@ if (!links.length) {
     console.error(broken.join('\n'));
     process.exitCode = 1;
   } else {
-    console.log(`${links.length} flisk source link(s) return 200`);
+    console.log(`${links.length} flisk-cli source link(s) return 200`);
   }
 }
