@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a problem with flisk-sh.github.io
+body:
+  - type: input
+    id: detail-1
+    attributes:
+      label: "Operating system and version"
+    validations:
+      required: true
+  - type: input
+    id: detail-2
+    attributes:
+      label: "Shell and version"
+    validations:
+      required: true
+  - type: input
+    id: detail-3
+    attributes:
+      label: "Install command"
+    validations:
+      required: true
+  - type: textarea
+    id: detail-4
+    attributes:
+      label: "Error output"
+    validations:
+      required: true
