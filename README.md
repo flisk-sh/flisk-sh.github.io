@@ -78,3 +78,5 @@ Reopen (or just click into) a `service.json` file and VS Code will underline inv
 ## Cilytics
 
 Cilytics (hourly CI health for any GitHub org or user) moved to its own repository: [flisk-sh/cilytics](https://github.com/flisk-sh/cilytics). The page is at https://flisk-sh.github.io/cilytics/.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and verification.
