@@ -54,11 +54,13 @@ for (const page of PAGES) {
 
 	test(`${page.file} does not redirect by browser language and closes on Escape and outside click`, () => {
 		const html = read(page.file);
-		assert.doesNotMatch(html, /navigator\.language/);
+		assert.match(html, /<script src="\/assets\/lang-picker\.js" defer><\/script>/);
+		const script = read("assets/lang-picker.js");
+		assert.doesNotMatch(html + script, /navigator\.language/);
 		assert.doesNotMatch(html, /Accept-Language/i);
 		assert.doesNotMatch(html, /http-equiv="refresh"/i);
-		assert.doesNotMatch(html, /location\.(href|replace|assign)\s*=/);
-		assert.match(html, /event\.key === "Escape"/);
-		assert.match(html, /picker\.contains\(event\.target\)/);
+		assert.doesNotMatch(html + script, /location\.(href|replace|assign)\s*=/);
+		assert.match(script, /event\.key === "Escape"/);
+		assert.match(script, /picker\.contains\(event\.target\)/);
 	});
 }
