@@ -8,6 +8,9 @@
     <meta name="description" content="Run 100 microservices on a 16 GB laptop without Kubernetes. Install the Flisk CLI in one command.">
     <meta name="theme-color" content="#0b0d10">
     <link rel="canonical" href="https://flisk.sh/">
+    <link rel="alternate" hreflang="en" href="https://flisk.sh/">
+    <link rel="alternate" hreflang="zh" href="https://flisk.sh/zh/">
+    <link rel="alternate" hreflang="x-default" href="https://flisk.sh/">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -20,81 +23,21 @@
     <meta name="twitter:title" content="Flisk CLI">
     <meta name="twitter:description" content="Run 100 microservices on a 16 GB laptop without Kubernetes.">
     <meta name="twitter:image" content="https://flisk.sh/assets/images/flisk-social-card.png">
-    <style>
-      :root {
-        color-scheme: dark;
-        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background: #0b0d10;
-        color: #f4f1e8;
-      }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-      }
-      main {
-        width: min(720px, calc(100vw - 40px));
-      }
-      h1 {
-        margin: 0 0 16px;
-        font-size: clamp(44px, 9vw, 88px);
-        line-height: .9;
-        letter-spacing: 0;
-      }
-      p {
-        color: #b8b4aa;
-        font-size: 18px;
-        line-height: 1.55;
-      }
-      .installer {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-      }
-      pre {
-        overflow-x: auto;
-        margin: 0;
-        padding: 18px 20px;
-        border: 1px solid #2b3038;
-        background: #11151b;
-        border-radius: 8px;
-        flex: 1;
-        min-width: 0;
-      }
-      code {
-        font: 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        color: #e6f18f;
-      }
-      .copy {
-        flex-shrink: 0;
-        padding: 6px 10px;
-        font: 12px ui-sans-serif, system-ui, sans-serif;
-        color: #b8b4aa;
-        background: #1a1f27;
-        border: 1px solid #2b3038;
-        border-radius: 6px;
-        cursor: pointer;
-      }
-      .copy:hover {
-        color: #f4f1e8;
-        border-color: #3a4048;
-      }
-      .npm-alt {
-        margin-top: 8px;
-        font-size: 14px;
-      }
-      a {
-        color: #8ec5ff;
-      }
-      a:focus-visible,
-      .copy:focus-visible {
-        outline: 2px solid #8ec5ff;
-        outline-offset: 2px;
-      }
-    </style>
+    <link rel="stylesheet" href="/assets/site.css">
   </head>
   <body>
+    <header class="site-header">
+      <details class="lang-picker">
+        <summary aria-label="Language">
+          <svg class="lang-globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"/></svg>
+          <span>EN</span>
+        </summary>
+        <ul class="lang-menu">
+          <li><a href="/" hreflang="en" lang="en" aria-current="true">English</a></li>
+          <li><a href="/zh/" hreflang="zh" lang="zh-Hans">中文</a></li>
+        </ul>
+      </details>
+    </header>
     <main>
       <h1>Flisk CLI</h1>
       <p>Install Flisk CLI on Linux or macOS for the full local runtime. The latest release also includes a Windows AMD64 CLI for inspection; landscape startup on Windows uses Ubuntu in WSL2.</p>
@@ -102,7 +45,7 @@
         <pre><code id="install-cmd">curl -fsSL https://flisk.sh/install.sh | sh</code></pre>
         <button class="copy" type="button" aria-label="Copy install command">Copy</button>
       </div>
-      <p class="npm-alt">Windows AMD64: install from PowerShell with <code>irm https://flisk.sh/install.ps1 | iex</code>, then run <code>flisk --version</code>, <code>flisk runtime --check-assets</code>, and <code>flisk doctor</code>. Native Windows is for CLI inspection; use <a href="https://github.com/flisk-sh/flisk/blob/main/docs/wsl2.md">WSL2 Ubuntu</a> for <code>flisk project</code> and <code>flisk up</code>.</p>
+      <p class="npm-alt">Windows AMD64: install from PowerShell with <code>irm https://flisk.sh/install.ps1 | iex</code>, then run <code>flisk --version</code>, <code>flisk runtime --check-assets</code>, and <code>flisk doctor</code>. Native Windows is for CLI inspection; use <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/wsl2.md">WSL2 Ubuntu</a> for <code>flisk project</code> and <code>flisk up</code>.</p>
       <p class="npm-alt">Prefer npm? <code>npm install -g flisk</code></p>
       <p>
         Binaries are published at
@@ -111,7 +54,7 @@
       <p>
         <a href="https://flisk.sh/">Website</a> ·
         <a href="https://flisk.sh/docs/quickstart/">Quickstart</a> ·
-        <a href="https://github.com/flisk-sh/flisk">⭐ Star Flisk CLI on GitHub</a>
+        <a href="https://github.com/flisk-sh/flisk-cli">⭐ Star Flisk CLI on GitHub</a>
       </p>
       <p>
         <a href="https://toolradar.com/tools/flisk-cli" target="_blank" rel="noopener">
@@ -131,5 +74,6 @@
         setTimeout(() => { button.textContent = "Copy"; }, 1500);
       });
     </script>
+    <script src="/assets/lang-picker.js" defer></script>
   </body>
 </html>

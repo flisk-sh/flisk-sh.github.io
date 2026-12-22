@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script defer data-domain="flisk-sh.github.io" src="https://flisk.sh/a.js"></script>
+    <title>Flisk CLI 安装</title>
+    <meta name="description" content="无需 Kubernetes，在 16 GB 笔记本上运行 100 个微服务。一条命令安装 Flisk CLI。">
+    <meta name="theme-color" content="#0b0d10">
+    <link rel="canonical" href="https://flisk.sh/zh/">
+    <link rel="alternate" hreflang="en" href="https://flisk.sh/">
+    <link rel="alternate" hreflang="zh" href="https://flisk.sh/zh/">
+    <link rel="alternate" hreflang="x-default" href="https://flisk.sh/">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://flisk.sh/zh/">
+    <meta property="og:title" content="Flisk CLI">
+    <meta property="og:description" content="无需 Kubernetes，在 16 GB 笔记本上运行 100 个微服务。">
+    <meta property="og:image" content="https://flisk.sh/assets/images/flisk-social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Flisk CLI">
+    <meta name="twitter:description" content="无需 Kubernetes，在 16 GB 笔记本上运行 100 个微服务。">
+    <meta name="twitter:image" content="https://flisk.sh/assets/images/flisk-social-card.png">
+    <link rel="stylesheet" href="/assets/site.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <details class="lang-picker">
+        <summary aria-label="Language">
+          <svg class="lang-globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"/></svg>
+          <span>中文</span>
+        </summary>
+        <ul class="lang-menu">
+          <li><a href="/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/zh/" hreflang="zh" lang="zh-Hans" aria-current="true">中文</a></li>
+        </ul>
+      </details>
+    </header>
+    <main>
+      <h1>Flisk CLI</h1>
+      <p>在 Linux 或 macOS 上安装 Flisk CLI，即可获得完整的本地运行时。最新版本还包含用于检查的 Windows AMD64 CLI；在 Windows 上启动 landscape 需要通过 WSL2 中的 Ubuntu。</p>
+      <div class="installer">
+        <pre><code id="install-cmd">curl -fsSL https://flisk.sh/install.sh | sh</code></pre>
+        <button class="copy" type="button" aria-label="复制安装命令">复制</button>
+      </div>
+      <p class="npm-alt">Windows AMD64：在 PowerShell 中使用 <code>irm https://flisk.sh/install.ps1 | iex</code> 安装，然后运行 <code>flisk --version</code>、<code>flisk runtime --check-assets</code> 和 <code>flisk doctor</code>。原生 Windows 仅用于 CLI 检查；运行 <code>flisk project</code> 和 <code>flisk up</code> 请使用 <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/wsl2.md">WSL2 Ubuntu</a>。</p>
+      <p class="npm-alt">更喜欢 npm？ <code>npm install -g flisk</code></p>
+      <p>
+        二进制文件发布于
+        <a href="https://github.com/flisk-sh/releases/releases/latest">flisk-sh/releases</a>.
+      </p>
+      <p>
+        <a href="https://flisk.sh/">网站</a> ·
+        <a href="https://flisk.sh/docs/quickstart/">快速开始</a> ·
+        <a href="https://github.com/flisk-sh/flisk-cli">⭐ 在 GitHub 上为 Flisk CLI 点星</a>
+      </p>
+      <p>
+        <a href="https://toolradar.com/tools/flisk-cli" target="_blank" rel="noopener">
+          <img src="https://toolradar.com/api/badge/flisk-cli?type=review&style=dark&v=5" alt="Flisk CLI on Toolradar" width="280" height="80" />
+        </a>
+      </p>
+    </main>
+    <script>
+      document.querySelector(".copy").addEventListener("click", async (event) => {
+        const button = event.currentTarget;
+        try {
+          await navigator.clipboard.writeText(document.getElementById("install-cmd").textContent);
+          button.textContent = "已复制！";
+        } catch {
+          button.textContent = "失败";
+        }
+        setTimeout(() => { button.textContent = "复制"; }, 1500);
+      });
+    </script>
+    <script src="/assets/lang-picker.js" defer></script>
+  </body>
+</html>
