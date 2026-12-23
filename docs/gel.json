@@ -78,7 +78,10 @@
     "public-tmp-dir": "report",
     "sri-integrity": "report",
     "docker-pip-binary": "report",
-    "vite-client-types": "report"
+    "vite-client-types": "report",
+    "third-party-hosts": "report",
+    "workflow-pipe-to-shell": "report",
+    "shared-files": "report"
   },
   "status": "active",
   "owner": "@odykyi"
